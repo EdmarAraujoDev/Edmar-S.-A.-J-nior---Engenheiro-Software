@@ -4,16 +4,18 @@
   "private": true,
   "type": "module",
   "description": "Portfólio profissional, Career Roadmap, Learning & Development, Developer Workspace e Painel Administrativo de Edmar Araújo.",
-  "scripts": {
-    "dev": "concurrently -k -n API,WEB -c cyan,blue \"npm.cmd run dev:server\" \"npm.cmd run dev:client\"",
-    "dev:server": "tsx watch server/src/index.ts",
-    "dev:client": "vite",
-    "build": "npm.cmd run build:client && npm.cmd run build:server",
-    "build:client": "tsc -b && vite build",
-    "build:server": "tsc -p tsconfig.server.json",
-    "start": "node dist-server/server/src/index.js",
-    "test:api": "tsx --test server/tests/api.test.ts"
-  },
+  
+"scripts": {
+  "dev": "concurrently -k -n API,WEB -c cyan,blue \"npm run dev:server\" \"npm run dev:client\"",
+  "dev:server": "tsx watch server/src/index.ts",
+  "dev:client": "vite",
+  "build": "npm run build:client && npm run build:server",
+  "build:client": "tsc -b && vite build",
+  "build:server": "tsc -p tsconfig.server.json",
+  "start": "node dist-server/server/src/index.js",
+  "test:api": "tsx --test server/tests/api.test.ts"
+}
+,
   "dependencies": {
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
