@@ -1,52 +1,27 @@
 {
-  "name": "edmar-araujo-portfolio",
-  "version": "1.0.0",
+  "name": "edmar-portifolio",
   "private": true,
+  "version": "0.0.0",
   "type": "module",
-  "description": "Portfólio profissional, Career Roadmap, Learning & Development, Developer Workspace e Painel Administrativo de Edmar Araújo.",
   "scripts": {
-    "dev": "concurrently -k -n API,WEB -c cyan,blue \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:server": "tsx watch server/src/index.ts",
-    "dev:client": "vite",
-    "build": "npm run build:client && npm run build:server",
-    "build:client": "tsc -b && vite build",
-    "build:server": "tsc -p tsconfig.server.json",
-    "start": "node dist-server/server/src/index.js",
-    "test:api": "tsx --test server/tests/api.test.ts"
-  },
-  "engines": {
-    "node": "22.x"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@vercel/blob": "^2.4.0",
-    "cookie-parser": "^1.4.7",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "helmet": "^8.0.0",
-    "lucide-react": "^0.475.0",
-    "multer": "^1.4.5-lts.1",
-    "pg": "^8.13.3",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-router-dom": "^7.1.5",
-    "zod": "^3.24.2"
+    "framer-motion": "^15.0.1",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.0.6",
-    "@types/cookie-parser": "^1.4.8",
-    "@types/cors": "^2.8.17",
-    "@types/express": "^5.0.0",
-    "@types/multer": "^1.4.12",
-    "@types/node": "^22.13.1",
-    "@types/pg": "^8.11.11",
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
-    "@vitejs/plugin-react": "^4.3.4",
-    "concurrently": "^9.1.2",
-    "tailwindcss": "^4.0.6",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.3",
-    "vite": "^6.1.0"
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
   }
 }
