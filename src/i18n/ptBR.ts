@@ -1,0 +1,25 @@
+export const ptBR = {
+  nav: {
+    home: 'Home',
+    about: 'Sobre mim',
+    trajectory: 'Trajetória',
+    projects: 'Projetos',
+    experiences: 'Experiências',
+    technologies: 'Tecnologias',
+    courses: 'Cursos e treinamentos',
+    roadmap: 'Career Roadmap',
+    workspace: 'Developer Workspace',
+    achievements: 'Conquistas',
+    contact: 'Contato',
+    admin: 'Painel Admin',
+  },
+  labels: {
+    downloadResume: 'Baixar Currículo (PDF)',
+    resumePending: 'Currículo PDF não anexado',
+    adminLocked: 'Modo leitura · Entre no Painel Admin para editar',
+    adminActive: 'Sessão administrativa ativa',
+    futureGoalBadge: 'Meta Planejada',
+    notFormalEmployment: 'Atuação Independente (sem vínculo empregatício formal)',
+    noCertificateRegistered: 'Certificado não cadastrado',
+  },
+};
