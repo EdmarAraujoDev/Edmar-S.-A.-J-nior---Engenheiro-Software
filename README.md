@@ -50,6 +50,25 @@ npm run dev
 - Frontend (Vite): `http://localhost:5173`
 - API REST (Express): `http://localhost:3001/api/health`
 
+## Publicar no Vercel
+
+O frontend e a API são publicados juntos. Importe este repositório no Vercel e configure
+em **Project → Settings → Environment Variables**:
+
+- `DATABASE_URL`: URL de conexão de um PostgreSQL gerenciado (por exemplo, Neon).
+- `JWT_SECRET`: segredo aleatório forte para assinar as sessões.
+- `ADMIN_USERNAME`: usuário do painel administrativo.
+- `ADMIN_PASSWORD`: senha inicial forte do painel.
+- `BLOB_READ_WRITE_TOKEN`: conecte um Vercel Blob Store ao projeto para criar esta variável.
+
+O build (`npm run build`), a pasta de saída (`dist`) e o runtime Node.js 22 já estão
+definidos em `vercel.json`. As tabelas e os dados iniciais são criados na primeira
+chamada à API. Depois de configurar as variáveis, faça o deploy e teste `/api/health`.
+
+Em produção, use PostgreSQL e Vercel Blob. O SQLite e os arquivos locais são destinados
+ao desenvolvimento: o filesystem de uma função serverless não é persistente. O limite
+de upload no Vercel é 4 MB, devido ao limite de payload das funções.
+
 ### 4. Build e execução em produção
 
 ```bash

@@ -12,5 +12,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["server/src/**/*", "src/types/**/*"]
+  "include": ["api/**/*", "server/src/**/*", "src/types/**/*"]
 }

@@ -66,7 +66,8 @@ export class PortfolioRepository {
       `INSERT INTO profile (
         id, full_name, display_name, title, location, linkedin_url, github_url, email,
         headline, bio_paragraphs, career_objective, resume_url, resume_file_name, avatar_url, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (id) DO NOTHING`,
       [
         1,
         SEED_PROFILE.fullName,

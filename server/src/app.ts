@@ -6,6 +6,7 @@ import cors from 'cors';
 import express, { type Express, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import multer from 'multer';
+import { del, put } from '@vercel/blob';
 import { z } from 'zod';
 import {
   clearAuthCookie,
@@ -55,9 +56,10 @@ const ALLOWED_MIME_TYPES = new Set([
 export function createApp(db: DbAdapter, uploadsDir?: string): { app: Express; repo: PortfolioRepository } {
   const app = express();
   const repo = new PortfolioRepository(db);
+  const isVercel = Boolean(process.env.VERCEL);
 
   const resolvedUploadsDir = uploadsDir || path.resolve(process.cwd(), 'server', 'uploads');
-  if (!fs.existsSync(resolvedUploadsDir)) {
+  if (!isVercel && !fs.existsSync(resolvedUploadsDir)) {
     fs.mkdirSync(resolvedUploadsDir, { recursive: true });
   }
 
@@ -75,21 +77,25 @@ export function createApp(db: DbAdapter, uploadsDir?: string): { app: Express; r
   );
   app.use(express.json({ limit: '2mb' }));
   app.use(cookieParser());
-  app.use('/uploads', express.static(resolvedUploadsDir));
+  if (!isVercel) {
+    app.use('/uploads', express.static(resolvedUploadsDir));
+  }
 
   // Upload setup
-  const storage = multer.diskStorage({
-    destination: (_req, _file, cb) => cb(null, resolvedUploadsDir),
-    filename: (_req, file, cb) => {
-      const ext = path.extname(file.originalname).toLowerCase();
-      const safeName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
-      cb(null, safeName);
-    },
-  });
+  const storage = isVercel
+    ? multer.memoryStorage()
+    : multer.diskStorage({
+        destination: (_req, _file, cb) => cb(null, resolvedUploadsDir),
+        filename: (_req, file, cb) => {
+          const ext = path.extname(file.originalname).toLowerCase();
+          const safeName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
+          cb(null, safeName);
+        },
+      });
 
   const upload = multer({
     storage,
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fileSize: isVercel ? 4 * 1024 * 1024 : 10 * 1024 * 1024 },
     fileFilter: (_req, file, cb) => {
       if (ALLOWED_MIME_TYPES.has(file.mimetype)) {
         cb(null, true);
@@ -216,17 +222,33 @@ export function createApp(db: DbAdapter, uploadsDir?: string): { app: Express; r
         return;
       }
       const category = typeof req.body?.category === 'string' ? req.body.category : 'general';
-      const asset = await repo.addMediaAsset({
-        id: `media-${crypto.randomUUID()}`,
-        filename: req.file.filename,
-        originalName: req.file.originalname,
-        mimeType: req.file.mimetype,
-        sizeBytes: req.file.size,
-        url: `/uploads/${req.file.filename}`,
-        category,
-        createdAt: new Date().toISOString(),
-      });
-      res.status(201).json(asset);
+      try {
+        const ext = path.extname(req.file.originalname).toLowerCase();
+        const filename = isVercel
+          ? `portfolio/${Date.now()}-${crypto.randomUUID()}${ext}`
+          : req.file.filename;
+        const blob = isVercel
+          ? await put(filename, req.file.buffer, {
+              access: 'public',
+              addRandomSuffix: true,
+              contentType: req.file.mimetype,
+            })
+          : null;
+        const asset = await repo.addMediaAsset({
+          id: `media-${crypto.randomUUID()}`,
+          filename: blob?.pathname || filename,
+          originalName: req.file.originalname,
+          mimeType: req.file.mimetype,
+          sizeBytes: req.file.size,
+          url: blob?.url || `/uploads/${filename}`,
+          category,
+          createdAt: new Date().toISOString(),
+        });
+        res.status(201).json(asset);
+      } catch (error) {
+        console.error('Failed to store uploaded media:', error);
+        res.status(500).json({ error: 'Não foi possível salvar o arquivo. Verifique a configuração do armazenamento.' });
+      }
     });
   });
 
@@ -236,9 +258,19 @@ export function createApp(db: DbAdapter, uploadsDir?: string): { app: Express; r
       res.status(404).json({ error: 'Arquivo não encontrado.' });
       return;
     }
-    const filePath = path.join(resolvedUploadsDir, path.basename(removed.filename));
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
+    if (isVercel) {
+      try {
+        await del(removed.url);
+      } catch (error) {
+        console.error('Failed to delete media from Vercel Blob:', error);
+        res.status(500).json({ error: 'O registro foi removido, mas não foi possível apagar o arquivo do armazenamento.' });
+        return;
+      }
+    } else {
+      const filePath = path.join(resolvedUploadsDir, path.basename(removed.filename));
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
     }
     res.json({ ok: true });
   });

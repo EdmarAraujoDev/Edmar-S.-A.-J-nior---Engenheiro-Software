@@ -77,7 +77,8 @@ export async function ensureAdminUser(db: DbAdapter): Promise<void> {
   const existing = await db.get<{ id: string }>('SELECT id FROM admin_users WHERE username = ?', [username]);
   if (!existing) {
     await db.execute(
-      `INSERT INTO admin_users (id, username, password_hash, created_at) VALUES (?, ?, ?, ?)`,
+      `INSERT INTO admin_users (id, username, password_hash, created_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT (username) DO NOTHING`,
       [`admin-${crypto.randomUUID()}`, username, hashPassword(password), new Date().toISOString()]
     );
   }
