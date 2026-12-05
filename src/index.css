@@ -13,8 +13,9 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #060a12;
+    background-color: #040713;
     color: #f1f5f9;
+    overflow-x: hidden;
   }
 
   code,
@@ -27,9 +28,131 @@
 /* Subtle engineering grid background helper */
 .bg-engineering-grid {
   background-image:
-    linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Cosmic gradient text helper */
+.text-cosmic-gradient {
+  background: linear-gradient(120deg, #e2e8f0 0%, #60a5fa 28%, #22d3ee 52%, #a78bfa 76%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Zero-gravity organic floating animations (desynchronized speeds & phases) */
+@keyframes zeroGFloat1 {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(2px, -4px, 0px) rotate(0.28deg);
+  }
+  50% {
+    transform: translate3d(-1.5px, -2px, 0px) rotate(-0.2deg);
+  }
+  75% {
+    transform: translate3d(1.5px, 3px, 0px) rotate(0.22deg);
+  }
+}
+
+@keyframes zeroGFloat2 {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(-2.5px, -5px, 0px) rotate(-0.35deg);
+  }
+  65% {
+    transform: translate3d(2px, 2.5px, 0px) rotate(0.25deg);
+  }
+}
+
+@keyframes zeroGFloat3 {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(3px, -3.5px, 0px) rotate(0.3deg);
+  }
+  75% {
+    transform: translate3d(-2px, 3px, 0px) rotate(-0.3deg);
+  }
+}
+
+@keyframes zeroGFloat4 {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(-2px, 4px, 0px) rotate(-0.22deg);
+  }
+  70% {
+    transform: translate3d(2.5px, -4px, 0px) rotate(0.28deg);
+  }
+}
+
+@keyframes nebulaDriftA {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes nebulaDriftB {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1.02);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(-3%, 2.5%, 0) scale(0.96);
+    opacity: 0.66;
+  }
+}
+
+.zero-g-1 {
+  animation: zeroGFloat1 11.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zero-g-2 {
+  animation: zeroGFloat2 14s ease-in-out -3.2s infinite;
+  will-change: transform;
+}
+
+.zero-g-3 {
+  animation: zeroGFloat3 16.5s ease-in-out -7.1s infinite;
+  will-change: transform;
+}
+
+.zero-g-4 {
+  animation: zeroGFloat4 19s ease-in-out -5.4s infinite;
+  will-change: transform;
+}
+
+.nebula-drift-a {
+  animation: nebulaDriftA 24s ease-in-out infinite;
+}
+
+.nebula-drift-b {
+  animation: nebulaDriftB 29s ease-in-out -9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zero-g-1,
+  .zero-g-2,
+  .zero-g-3,
+  .zero-g-4,
+  .nebula-drift-a,
+  .nebula-drift-b {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* Custom subtle scrollbars */
@@ -39,7 +162,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #060a12;
+  background: #040713;
 }
 
 ::-webkit-scrollbar-thumb {

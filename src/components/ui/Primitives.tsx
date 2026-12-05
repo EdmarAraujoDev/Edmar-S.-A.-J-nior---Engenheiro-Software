@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 export type BadgeTone = 'blue' | 'emerald' | 'amber' | 'slate' | 'rose' | 'cyan';
@@ -43,8 +44,8 @@ export const Card: React.FC<{
 }> = ({ children, className = '', hover = false, onClick }) => (
   <div
     onClick={onClick}
-    className={`min-w-0 rounded-xl border border-slate-800/90 bg-[#0D131F]/90 shadow-sm ${
-      hover ? 'transition-all duration-200 hover:border-blue-500/40 hover:bg-[#11192A]' : ''
+    className={`min-w-0 rounded-xl border border-slate-800/80 bg-[#0A1020]/75 backdrop-blur-md shadow-lg shadow-black/30 ${
+      hover ? 'transition-all duration-300 hover:border-violet-400/40 hover:bg-[#0F172D]/85' : ''
     } ${onClick ? 'cursor-pointer' : ''} ${className}`}
   >
     {children}
@@ -57,15 +58,17 @@ export const SectionHeader: React.FC<{
   description?: string;
   action?: React.ReactNode;
 }> = ({ eyebrow, title, description, action }) => (
-  <div className="mb-6 flex flex-col gap-3 border-b border-slate-800/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
+  <div className="mb-6 flex flex-col gap-3 border-b border-slate-800/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
     <div>
       {eyebrow && (
-        <p className="mb-1.5 font-mono text-xs font-medium uppercase tracking-widest text-blue-400">
+        <p className="zero-g-2 mb-1.5 font-mono text-xs font-medium uppercase tracking-widest text-cyan-400">
           {eyebrow}
         </p>
       )}
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">{title}</h1>
-      {description && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-400">{description}</p>}
+      <h1 className="zero-g-1 text-2xl font-semibold tracking-tight text-cosmic-gradient sm:text-3xl">
+        {title}
+      </h1>
+      {description && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-300/90">{description}</p>}
     </div>
     {action && <div className="shrink-0">{action}</div>}
   </div>
@@ -92,7 +95,7 @@ export const Modal: React.FC<{
   children: React.ReactNode;
 }> = ({ open, onClose, title, subtitle, maxWidth = 'max-w-3xl', children }) => {
   if (!open) return null;
-  return (
+  const content = (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
@@ -121,6 +124,7 @@ export const Modal: React.FC<{
       </div>
     </div>
   );
+  return typeof document !== 'undefined' ? createPortal(content, document.body) : content;
 };
 
 export const Button: React.FC<

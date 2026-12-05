@@ -6,16 +6,10 @@ import { createDatabase } from '../server/src/db/database.js';
 let appPromise: Promise<Express> | undefined;
 
 async function initializeApp(): Promise<Express> {
-  const requiredVariables = [
-    'DATABASE_URL',
-    'JWT_SECRET',
-    'ADMIN_USERNAME',
-    'ADMIN_PASSWORD',
-    'BLOB_READ_WRITE_TOKEN',
-  ];
-  const missingVariables = requiredVariables.filter((name) => !process.env[name]?.trim());
-  if (missingVariables.length > 0) {
-    throw new Error(`Missing required Vercel environment variables: ${missingVariables.join(', ')}`);
+  if (!process.env.DATABASE_URL?.trim()) {
+    console.warn(
+      '[Vercel API] DATABASE_URL não definida. Executando com SQLite temporário (/tmp). Configure DATABASE_URL (PostgreSQL) para persistência permanente.'
+    );
   }
 
   const db = await createDatabase();
@@ -44,9 +38,18 @@ export default async function handler(req: Request, res: Response): Promise<void
     if (req.url && !req.url.startsWith('/api/')) {
       req.url = `/api${req.url.startsWith('/') ? '' : '/'}${req.url}`;
     }
-    app(req, res);
+
+    await new Promise<void>((resolve) => {
+      res.on('finish', resolve);
+      res.on('close', resolve);
+      app(req, res);
+    });
   } catch (error) {
     console.error('Failed to initialize Vercel API:', error);
-    res.status(500).json({ error: 'A API não conseguiu iniciar. Verifique a configuração do banco e as variáveis de ambiente.' });
+    if (!res.headersSent) {
+      res.status(500).json({
+        error: 'A API não conseguiu iniciar. Verifique a configuração do banco e as variáveis de ambiente.',
+      });
+    }
   }
 }

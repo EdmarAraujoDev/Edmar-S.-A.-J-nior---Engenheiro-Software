@@ -221,6 +221,12 @@ export function createApp(db: DbAdapter, uploadsDir?: string): { app: Express; r
         res.status(400).json({ error: 'Nenhum arquivo enviado.' });
         return;
       }
+      if (isVercel && !process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
+        res.status(400).json({
+          error: 'Configure BLOB_READ_WRITE_TOKEN na Vercel para enviar arquivos em produção.',
+        });
+        return;
+      }
       const category = typeof req.body?.category === 'string' ? req.body.category : 'general';
       try {
         const ext = path.extname(req.file.originalname).toLowerCase();
@@ -403,9 +409,9 @@ export function createApp(db: DbAdapter, uploadsDir?: string): { app: Express; r
     upsert: (item) => repo.upsertAchievement(item),
   });
 
-  // Serve static frontend in production
+  // Serve static frontend in production (outside Vercel CDN)
   const distDir = path.resolve(process.cwd(), 'dist');
-  if (fs.existsSync(distDir)) {
+  if (!isVercel && fs.existsSync(distDir)) {
     app.use(express.static(distDir));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
@@ -415,6 +421,13 @@ export function createApp(db: DbAdapter, uploadsDir?: string): { app: Express; r
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
+
+  app.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
+    console.error('Unhandled API error:', err);
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'Erro interno no servidor.' });
+    }
+  });
 
   return { app, repo };
 }

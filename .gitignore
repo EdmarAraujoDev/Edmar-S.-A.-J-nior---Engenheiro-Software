@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-server/
 .env
+tsconfig.tsbuildinfo
 server/data/*.db
 server/data/*.db-wal
 server/data/*.db-shm

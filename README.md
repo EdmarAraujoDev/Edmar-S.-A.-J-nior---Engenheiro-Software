@@ -52,22 +52,15 @@ npm run dev
 
 ## Publicar no Vercel
 
-O frontend e a API são publicados juntos. Importe este repositório no Vercel e configure
-em **Project → Settings → Environment Variables**:
+O frontend e a API são publicados juntos. O `vercel.json` já preserva `/api/*` para a função serverless (`api/[...path].ts`) e direciona as demais rotas para o SPA (`dist/index.html`).
 
-- `DATABASE_URL`: URL de conexão de um PostgreSQL gerenciado (por exemplo, Neon).
-- `JWT_SECRET`: segredo aleatório forte para assinar as sessões.
-- `ADMIN_USERNAME`: usuário do painel administrativo.
-- `ADMIN_PASSWORD`: senha inicial forte do painel.
-- `BLOB_READ_WRITE_TOKEN`: conecte um Vercel Blob Store ao projeto para criar esta variável.
-
-O build (`npm run build`), a pasta de saída (`dist`) e o runtime Node.js 22 já estão
-definidos em `vercel.json`. As tabelas e os dados iniciais são criados na primeira
-chamada à API. Depois de configurar as variáveis, faça o deploy e teste `/api/health`.
-
-Em produção, use PostgreSQL e Vercel Blob. O SQLite e os arquivos locais são destinados
-ao desenvolvimento: o filesystem de uma função serverless não é persistente. O limite
-de upload no Vercel é 4 MB, devido ao limite de payload das funções.
+- Mesmo sem variáveis de ambiente iniciais, o site e a API inicializam com os dados reais pré-cadastrados em `/tmp`.
+- Para **persistência permanente em produção**, configure em **Project → Settings → Environment Variables**:
+  - `DATABASE_URL`: URL de conexão de um PostgreSQL gerenciado (por exemplo, Neon ou Supabase; SSL é habilitado automaticamente na Vercel).
+  - `JWT_SECRET`: segredo aleatório forte para assinar as sessões.
+  - `ADMIN_USERNAME`: usuário do painel administrativo.
+  - `ADMIN_PASSWORD`: senha inicial forte do painel.
+  - `BLOB_READ_WRITE_TOKEN`: conecte um Vercel Blob Store ao projeto para upload permanente de currículos em PDF, imagens e certificados (limite de 4 MB por função serverless).
 
 ### 4. Build e execução em produção
 

@@ -21,16 +21,16 @@ const AppRoutes: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#060A12] text-slate-300">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
-        <p className="mt-3 font-mono text-xs text-slate-400">Carregando arquitetura do portfólio...</p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#040713] text-slate-300">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" />
+        <p className="mt-3 font-mono text-xs text-slate-400">Carregando universo do portfólio...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#060A12] px-4 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#040713] px-4 text-center">
         <p className="text-base font-semibold text-rose-300">Não foi possível conectar ao servidor</p>
         <p className="mt-1 max-w-md text-xs text-slate-400">{error}</p>
         <Button className="mt-4" onClick={() => void refresh()}>

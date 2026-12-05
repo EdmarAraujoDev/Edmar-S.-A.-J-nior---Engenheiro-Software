@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { ptBR } from '@/i18n/ptBR';
+import { UniverseBackground } from '@/components/universe/UniverseBackground';
 
 interface NavItem {
   to: string;
@@ -67,8 +68,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                 isActive
-                  ? 'border border-blue-500/30 bg-blue-500/10 text-blue-300'
-                  : 'border border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-slate-100'
+                  ? 'border border-cyan-400/35 bg-gradient-to-r from-blue-500/15 via-violet-500/10 to-fuchsia-500/10 text-cyan-200 shadow-sm shadow-blue-950/40'
+                  : 'border border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-100'
               }`
             }
           >
@@ -81,19 +82,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   );
 
   return (
-    <div className="min-h-screen bg-[#060A12] text-slate-100">
+    <div className="relative min-h-screen bg-transparent text-slate-100">
+      <UniverseBackground />
+
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-800/90 bg-[#090E18] lg:flex">
-        <div className="border-b border-slate-800/80 px-5 py-5">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-800/70 bg-[#060A18]/75 backdrop-blur-xl lg:flex">
+        <div className="border-b border-slate-800/70 px-5 py-5">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400 transition group-hover:border-blue-400/60">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/35 bg-gradient-to-br from-blue-500/20 via-violet-500/20 to-fuchsia-500/20 text-cyan-300 transition group-hover:border-cyan-300/60">
               <Terminal className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-100">
+            <div className="zero-g-3 min-w-0">
+              <p className="truncate text-sm font-semibold text-white">
                 {profile?.displayName || 'Edmar Araújo'}
               </p>
-              <p className="truncate font-mono text-[11px] text-blue-400">Software Engineering</p>
+              <p className="truncate font-mono text-[11px] text-cyan-300/90">Software Engineering</p>
             </div>
           </Link>
         </div>
@@ -162,7 +165,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       </aside>
 
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/90 bg-[#090E18]/95 px-4 py-3 backdrop-blur-md lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/70 bg-[#060A18]/80 px-4 py-3 backdrop-blur-xl lg:hidden">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-400">
             <Code2 className="h-4 w-4" />
@@ -236,7 +239,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       )}
 
       {/* Main Content */}
-      <div className="lg:pl-64">
+      <div className="relative z-10 lg:pl-64">
         <main className="mx-auto min-h-screen max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
           {children}
         </main>
